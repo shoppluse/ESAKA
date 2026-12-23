@@ -46,8 +46,8 @@
     }, 2400);
   }
 
-  // 4. Events Data Catalog (event.html)
-  const eventItems = [
+  // 4. Fallback data (used automatically if events.json can't be fetched on file://)
+  const fallbackEvents = [
     {
       id: 'iot',
       category: 'IoT',
@@ -135,6 +135,7 @@
     }
   ];
 
+  // 5. Events Grid, Filters & Modal (event.html)
   const eventsGrid = document.getElementById('eventsGrid');
   const filterBar = document.getElementById('filterBar');
   const modal = document.getElementById('detailModal');
@@ -147,15 +148,22 @@
   const modalClose = document.getElementById('modalClose');
   const modalDone = document.getElementById('modalDone');
 
+  let eventItems = [];
+
   function openModal(item) {
     if (!modal) return;
-    modalImage.src = item.image;
-    modalImage.alt = item.title;
-    modalTag.textContent = item.tag;
-    modalTitle.textContent = item.title;
-    modalLead.textContent = item.lead;
-    modalDesc.textContent = item.description;
-    modalList.innerHTML = item.conduct.map(point => `<li>${point}</li>`).join('');
+    if (modalImage) {
+      modalImage.src = item.image;
+      modalImage.alt = item.title;
+    }
+    if (modalTag) modalTag.textContent = item.tag || '';
+    if (modalTitle) modalTitle.textContent = item.title || '';
+    if (modalLead) modalLead.textContent = item.lead || '';
+    if (modalDesc) modalDesc.textContent = item.description || '';
+    if (modalList) {
+      const list = Array.isArray(item.conduct) ? item.conduct : [];
+      modalList.innerHTML = list.map(point => `<li>${point}</li>`).join('');
+    }
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -171,9 +179,15 @@
   function renderEvents(filter = 'all') {
     if (!eventsGrid) return;
     eventsGrid.innerHTML = '';
+
     const filtered = filter === 'all'
       ? eventItems
       : eventItems.filter(item => item.category === filter);
+
+    if (!filtered.length) {
+      eventsGrid.innerHTML = '<p style="color: var(--text-secondary);">No programs found for this category.</p>';
+      return;
+    }
 
     filtered.forEach(item => {
       const card = document.createElement('article');
@@ -201,8 +215,23 @@
     });
   }
 
-  if (eventsGrid) {
+  async function loadEvents() {
+    if (!eventsGrid) return;
+    try {
+      const res = await fetch('events.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data) || !data.length) throw new Error('Empty events.json');
+      eventItems = data;
+    } catch (err) {
+      console.warn('Could not fetch events.json, using fallback data:', err.message);
+      eventItems = fallbackEvents;
+    }
     renderEvents('all');
+  }
+
+  if (eventsGrid) {
+    loadEvents();
   }
 
   if (filterBar) {
@@ -210,14 +239,14 @@
       btn.addEventListener('click', () => {
         filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        renderEvents(btn.dataset.filter);
+        renderEvents(btn.dataset.filter || 'all');
       });
     });
   }
 
   if (modal) {
-    modalClose.addEventListener('click', closeModal);
-    modalDone.addEventListener('click', closeModal);
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modalDone) modalDone.addEventListener('click', closeModal);
     modal.addEventListener('click', e => {
       if (e.target === modal) closeModal();
     });
