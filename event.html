@@ -9,24 +9,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 34px !important;
+      height: 34px !important;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .nav-links .btn {
+      white-space: nowrap;
+    }
+  </style>
 </head>
 <body>
 
   <header class="site-header">
-    <!-- Announcement Marquee -->
-    <a href="registration.html" class="announcement-bar" aria-label="Register for Beyond the Screen – A Young Innovators Workshop">
-      <div class="marquee-track">
-        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
-        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
-        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
-        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
-      </div>
-    </a>
-
     <!-- Primary Navigation -->
     <div class="nav-shell">
       <div class="container nav-inner">
         <a href="index.html" class="brand" aria-label="ESAKA Techcraft Home">
+          <img src="esakalogo.png" alt="ESAKA Techcraft" class="brand-logo" width="34" height="34" onerror="this.style.display='none';">
           <span class="brand-mark">ESAKA</span>
           <span class="brand-sub">TECHCRAFT</span>
         </a>
@@ -46,6 +56,16 @@
         </nav>
       </div>
     </div>
+
+    <!-- Moving Announcement Bar (Blue dominant) -->
+    <a href="registration.html" class="announcement-bar" aria-label="Register for Beyond the Screen – A Young Innovators Workshop">
+      <div class="marquee-track">
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+      </div>
+    </a>
   </header>
 
   <main>
@@ -108,6 +128,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="brand">
+          <img src="esakalogo.png" alt="ESAKA Techcraft" class="brand-logo" width="34" height="34" onerror="this.style.display='none';">
           <span class="brand-mark">ESAKA</span>
           <span class="brand-sub">TECHCRAFT</span>
         </a>
