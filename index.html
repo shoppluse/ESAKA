@@ -9,15 +9,59 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Guarantees exact header logo sizing and single-line Contact Us button */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 34px !important;
+      height: 34px !important;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .nav-links .btn {
+      white-space: nowrap;
+    }
+    /* Clean Core Capability Icon Card */
+    .logo-card {
+      width: 152px;
+      height: 152px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .cap-icon svg {
+      width: 68px;
+      height: 68px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .logo-card.switching .cap-icon svg {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  </style>
 </head>
 <body>
 
   <header class="site-header">
-    <!-- Primary Navigation (Now on top) -->
+    <!-- Primary Navigation -->
     <div class="nav-shell">
       <div class="container nav-inner">
         <a href="index.html" class="brand" aria-label="ESAKA Techcraft Home">
-          <img src="esakalogo.png" alt="ESAKA Techcraft Logo" class="brand-logo" onerror="this.style.display='none';">
+          <img src="esakalogo.png" alt="ESAKA Techcraft" class="brand-logo" width="34" height="34" onerror="this.style.display='none';">
           <span class="brand-mark">ESAKA</span>
           <span class="brand-sub">TECHCRAFT</span>
         </a>
@@ -38,7 +82,7 @@
       </div>
     </div>
 
-    <!-- Moving Announcement Bar (Now below the header nav) -->
+    <!-- Moving Announcement Bar (Blue dominant) -->
     <a href="registration.html" class="announcement-bar" aria-label="Register for Beyond the Screen – A Young Innovators Workshop">
       <div class="marquee-track">
         <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
@@ -81,14 +125,19 @@
           </div>
         </div>
 
-        <!-- Logo Showcase (replaces cube) -->
+        <!-- Dynamic Core Capability Icon Showcase -->
         <div class="hero-visual" aria-label="ESAKA Techcraft core capabilities">
           <div class="showcase-frame">
             <div class="showcase-grid-bg"></div>
             <div class="logo-stage">
               <div class="logo-card" id="logoCard">
-                <img src="esakalogo.png" alt="ESAKA Techcraft Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
-                <div class="logo-fallback" id="logoFallback">ET</div>
+                <div class="cap-icon" id="capabilityIcon" aria-hidden="true">
+                  <!-- Default: IoT Chip Icon -->
+                  <svg viewBox="0 0 24 24">
+                    <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"></path>
+                  </svg>
+                </div>
               </div>
               <div class="capability-readout" id="capabilityReadout">
                 <span class="status-dot"></span>
@@ -249,7 +298,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="brand">
-          <img src="esakalogo.png" alt="ESAKA Techcraft Logo" class="brand-logo" onerror="this.style.display='none';">
+          <img src="esakalogo.png" alt="ESAKA Techcraft" class="brand-logo" width="34" height="34" onerror="this.style.display='none';">
           <span class="brand-mark">ESAKA</span>
           <span class="brand-sub">TECHCRAFT</span>
         </a>
@@ -275,5 +324,35 @@
   </footer>
 
   <script src="script.js" defer></script>
+  <script>
+    // Automatically swaps the Core Capability icon to match the label below it
+    (function () {
+      const icons = {
+        'IoT': '<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"></path></svg>',
+        'Websites': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>',
+        'Networking': '<svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"></path></svg>',
+        'Computing': '<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>',
+        'Technical Support': '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>'
+      };
+
+      const labelEl = document.getElementById('functionLabel');
+      const iconEl = document.getElementById('capabilityIcon');
+      const cardEl = document.getElementById('logoCard');
+      if (!labelEl || !iconEl || !cardEl) return;
+
+      const updateIcon = () => {
+        const key = labelEl.textContent.trim();
+        if (icons[key]) {
+          cardEl.classList.add('switching');
+          setTimeout(() => {
+            iconEl.innerHTML = icons[key];
+            cardEl.classList.remove('switching');
+          }, 120);
+        }
+      };
+
+      new MutationObserver(updateIcon).observe(labelEl, { childList: true, characterData: true, subtree: true });
+    })();
+  </script>
 </body>
 </html>
