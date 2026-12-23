@@ -4,24 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESAKA Techcraft – Technology &amp; Digital Solutions Studio</title>
-<meta name="description" content="Websites, digital solutions, computing, CCTV and networking for schools, colleges, small businesses and offices.">
+<meta name="description" content="Websites, digital solutions, computing, IoT, CCTV and networking for schools, colleges, small businesses and offices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="blob b1"></div>
-<div class="blob b2"></div>
 
-<header class="nav">
-  <a class="brand" href="#home">ESAKA <small>Techcraft</small></a>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#seminar">Seminar</a>
-    <a href="#contact" class="btn sm">Contact Us ↗</a>
-  </nav>
+<header class="site-header">
+  <!-- Moving announcement ticker -->
+  <a href="register.html" class="ticker-bar" aria-label="Register for Beyond the Screen – A Young Innovators Workshop">
+    <div class="ticker-track">
+      <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&bull;&nbsp; Click here to Register Now &nbsp;&bull;&nbsp;</span>
+      <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&bull;&nbsp; Click here to Register Now &nbsp;&bull;&nbsp;</span>
+      <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&bull;&nbsp; Click here to Register Now &nbsp;&bull;&nbsp;</span>
+      <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&bull;&nbsp; Click here to Register Now &nbsp;&bull;&nbsp;</span>
+    </div>
+  </a>
+
+  <div class="nav">
+    <a class="brand" href="#home">ESAKA <small>Techcraft</small></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#events">Events</a>
+      <a href="#services">Services</a>
+      <a href="#seminar">Seminar</a>
+      <a href="#contact" class="btn sm">Contact Us ↗</a>
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -32,15 +43,16 @@
       <p>Technology solutions for smarter and more efficient businesses.</p>
       <a href="#contact" class="btn">Contact Us ↗</a>
     </div>
-    <div class="stage" id="stage" aria-hidden="true">
-      <div class="tilt" id="tilt">
-        <div class="cube">
-          <div class="face f1">Websites</div>
-          <div class="face f2">CCTV</div>
-          <div class="face f3">Computing</div>
-          <div class="face f4">Networking</div>
-          <div class="face f5">IoT</div>
-          <div class="face f6">Support</div>
+
+    <!-- Logo bounce + function switcher (replaces 3D cube) -->
+    <div class="stage" id="stage" aria-label="ESAKA Techcraft core functions">
+      <div class="logo-showcase" id="logoShowcase">
+        <div class="logo-orb" id="logoOrb">
+          <img src="logo.png" alt="ESAKA Techcraft Logo" id="brandLogo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='grid';">
+          <div class="logo-fallback" id="logoFallback">ET</div>
+        </div>
+        <div class="function-pill" id="functionPill">
+          <span id="functionLabel">IoT</span>
         </div>
         <div class="floor"></div>
       </div>
@@ -61,6 +73,15 @@
         <li>Build, supply or install</li>
         <li>Support and improve</li>
       </ol>
+    </div>
+  </section>
+
+  <!-- Events section: side-by-side cards -->
+  <section id="events">
+    <h2 class="sec">Events &amp; Programs</h2>
+    <p class="sub">Click any card below to view complete details of what we conduct.</p>
+    <div class="events-row" id="eventsRow">
+      <!-- Populated by script.js -->
     </div>
   </section>
 
@@ -113,6 +134,9 @@
         <li>How Wi-Fi, Bluetooth and IoT connect smart devices</li>
         <li>How simple ideas can become real-world innovations</li>
       </ul>
+      <div style="margin-top:1.5rem">
+        <a href="register.html" class="btn">Register for Workshop ↗</a>
+      </div>
     </div>
   </section>
 
@@ -125,6 +149,28 @@
     </div>
   </section>
 </main>
+
+<!-- Detail Modal when clicking any Event card -->
+<div class="modal-backdrop" id="detailModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close details">&times;</button>
+    <div class="modal-media">
+      <img id="modalImage" src="" alt="">
+    </div>
+    <div class="modal-body">
+      <span class="modal-tag" id="modalTag"></span>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-lead" id="modalLead"></p>
+      <p id="modalDesc"></p>
+      <h3>What we conduct</h3>
+      <ul id="modalList"></ul>
+      <div class="modal-actions">
+        <a href="register.html" class="btn">Register Now ↗</a>
+        <button class="btn ghost" id="modalDone">Back to Events</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <footer>
   <p>© <span id="year">2026</span> ESAKA Techcraft · A technology &amp; digital solutions studio</p>
