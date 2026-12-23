@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration | Beyond the Screen – ESAKA Techcraft</title>
+  <meta name="description" content="Register for Beyond the Screen – A Young Innovators Workshop by ESAKA Techcraft.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .reg-section {
+      padding: 64px 0 88px;
+    }
+    .reg-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .reg-info h1 {
+      font-size: clamp(2.1rem, 3.8vw, 3rem);
+      margin-bottom: 16px;
+    }
+    .reg-info p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 44ch;
+    }
+    .reg-highlights {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 6px 20px;
+    }
+    .reg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-muted);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .form-status {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .form-status.success {
+      display: block;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #dbeafe;
+    }
+    .form-status.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+    }
+    @media (max-width: 900px) {
+      .reg-layout { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .reg-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="ESAKA Techcraft Home">
+          <span class="brand-mark">ESAKA</span>
+          <span class="brand-sub">TECHCRAFT</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html#about">About</a>
+          <a href="event.html">Events</a>
+          <a href="index.html#services">Solutions</a>
+          <a href="index.html#seminar">Workshops</a>
+          <a href="index.html#contact" class="btn btn-primary btn-sm">Contact Us</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="reg-section">
+      <div class="container reg-layout">
+        <div class="reg-info">
+          <span class="eyebrow">Workshop Registration</span>
+          <h1>Beyond the Screen</h1>
+          <p>Reserve your spot for <strong>A Young Innovators Workshop</strong>. Complete the form and our team will confirm your session details.</p>
+
+          <div class="reg-highlights">
+            <div class="panel-row">
+              <span>Format</span>
+              <strong>Interactive Live Session</strong>
+            </div>
+            <div class="panel-row">
+              <span>Tracks Covered</span>
+              <strong>IoT, Websites, Networking, Computing, Support</strong>
+            </div>
+            <div class="panel-row">
+              <span>Direct Support</span>
+              <strong>+91 7619618609 &middot; esakatechcraft@gmail.com</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="reg-card">
+          <form id="registrationForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="e.g. 9876543210">
+              </div>
+              <div class="form-group full">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
+              </div>
+              <div class="form-group full">
+                <label for="institution">School / College / Organisation *</label>
+                <input type="text" id="institution" name="institution" required placeholder="Enter institution or company name">
+              </div>
+              <div class="form-group full">
+                <label for="track">Program / Track of Interest</label>
+                <select id="track" name="track">
+                  <option value="Beyond the Screen (Full Workshop)">Beyond the Screen (Full Workshop)</option>
+                  <option value="IoT & Smart Systems">IoT &amp; Smart Systems</option>
+                  <option value="Websites & Digital Tools">Websites &amp; Digital Tools</option>
+                  <option value="Networking & Connectivity">Networking &amp; Connectivity</option>
+                  <option value="Computing & Hardware">Computing &amp; Hardware</option>
+                  <option value="Technical Support & Maintenance">Technical Support &amp; Maintenance</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="notes">Questions or Notes (Optional)</label>
+                <textarea id="notes" name="notes" rows="3" placeholder="Any specific topic or question you'd like us to cover?"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%;">Submit Registration</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="margin-top: 0; border-top: none; padding-top: 0;">
+      <p>&copy; <span id="year">2026</span> ESAKA Techcraft. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script>
+    // Paste your deployed Google Apps Script Web App URL below
+    const SHEET_WEB_APP_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+    const form = document.getElementById('registrationForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!SHEET_WEB_APP_URL || SHEET_WEB_APP_URL.includes('PASTE_YOUR')) {
+        formStatus.textContent = 'Google Sheet URL is not configured yet. Please add your Apps Script Web App URL.';
+        formStatus.className = 'form-status error';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      formStatus.className = 'form-status';
+
+      const payload = {
+        timestamp: new Date().toLocaleString('en-IN'),
+        fullName: form.fullName.value.trim(),
+        phone: form.phone.value.trim(),
+        email: form.email.value.trim(),
+        institution: form.institution.value.trim(),
+        track: form.track.value,
+        notes: form.notes.value.trim()
+      };
+
+      try {
+        await fetch(SHEET_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        formStatus.textContent = 'Registration received. Thank you — we will contact you soon.';
+        formStatus.className = 'form-status success';
+        form.reset();
+      } catch (err) {
+        formStatus.textContent = 'Could not submit right now. Please try again or call +91 7619618609.';
+        formStatus.className = 'form-status error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Registration';
+      }
+    });
+  </script>
+</body>
+</html>
