@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events &amp; Programs | ESAKA Techcraft</title>
+  <meta name="description" content="Browse workshops and technical programs conducted by ESAKA Techcraft across IoT, Websites, Networking, Computing, and Technical Support.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <!-- Announcement Marquee -->
+    <a href="register.html" class="announcement-bar" aria-label="Register for Beyond the Screen – A Young Innovators Workshop">
+      <div class="marquee-track">
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Primary Navigation -->
+    <div class="nav-shell">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="ESAKA Techcraft Home">
+          <span class="brand-mark">ESAKA</span>
+          <span class="brand-sub">TECHCRAFT</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html#about">About</a>
+          <a href="event.html" class="active">Events</a>
+          <a href="index.html#services">Solutions</a>
+          <a href="index.html#seminar">Workshops</a>
+          <a href="index.html#contact" class="btn btn-primary btn-sm">Contact Us</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero border-bottom">
+      <div class="container">
+        <span class="eyebrow">Programs &amp; Workshops</span>
+        <h1>Explore what we conduct</h1>
+        <p class="page-hero-desc">Select any practice area below to inspect the complete session curriculum, technical coverage, and practical demonstrations.</p>
+
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter events by category">
+          <button class="filter-btn active" data-filter="all">All Programs</button>
+          <button class="filter-btn" data-filter="IoT">IoT</button>
+          <button class="filter-btn" data-filter="Websites">Websites</button>
+          <button class="filter-btn" data-filter="Networking">Networking</button>
+          <button class="filter-btn" data-filter="Computing">Computing</button>
+          <button class="filter-btn" data-filter="Technical Support">Technical Support</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="events-grid" id="eventsGrid">
+          <!-- Dynamically populated by script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close details">&times;</button>
+      <div class="modal-media">
+        <img id="modalImage" src="" alt="">
+      </div>
+      <div class="modal-body">
+        <span class="tag" id="modalTag"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-lead" id="modalLead"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <div class="modal-section">
+          <h3>What We Conduct</h3>
+          <ul class="feature-list" id="modalList"></ul>
+        </div>
+
+        <div class="modal-actions">
+          <a href="register.html" class="btn btn-primary">Register for This Track</a>
+          <button class="btn btn-secondary" id="modalDone">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">ESAKA</span>
+          <span class="brand-sub">TECHCRAFT</span>
+        </a>
+        <p>A technology and digital solutions studio engineering dependable systems for institutions and businesses.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="index.html#about">About</a>
+        <a href="event.html">Events</a>
+        <a href="index.html#services">Solutions</a>
+        <a href="index.html#seminar">Workshops</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+917619618609">+91 7619618609</a>
+        <a href="mailto:esakatechcraft@gmail.com">esakatechcraft@gmail.com</a>
+        <a href="register.html">Workshop Registration</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> ESAKA Techcraft. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
