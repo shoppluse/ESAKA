@@ -13,25 +13,16 @@
 <body>
 
   <header class="site-header">
-    <!-- Announcement Marquee -->
-    <a href="registration.html" class="announcement-bar" aria-label="Register for Beyond the Screen – A Young Innovators Workshop">
-      <div class="marquee-track">
-        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
-        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
-        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
-        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
-      </div>
-    </a>
-
-    <!-- Primary Navigation -->
+    <!-- Primary Navigation (Now on top) -->
     <div class="nav-shell">
       <div class="container nav-inner">
         <a href="index.html" class="brand" aria-label="ESAKA Techcraft Home">
+          <img src="esakalogo.png" alt="ESAKA Techcraft Logo" class="brand-logo" onerror="this.style.display='none';">
           <span class="brand-mark">ESAKA</span>
           <span class="brand-sub">TECHCRAFT</span>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
           <span></span>
           <span></span>
           <span></span>
@@ -46,6 +37,16 @@
         </nav>
       </div>
     </div>
+
+    <!-- Moving Announcement Bar (Now below the header nav) -->
+    <a href="registration.html" class="announcement-bar" aria-label="Register for Beyond the Screen – A Young Innovators Workshop">
+      <div class="marquee-track">
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+      </div>
+    </a>
   </header>
 
   <main>
@@ -86,7 +87,7 @@
             <div class="showcase-grid-bg"></div>
             <div class="logo-stage">
               <div class="logo-card" id="logoCard">
-                <img src="logo.png" alt="ESAKA Techcraft Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+                <img src="esakalogo.png" alt="ESAKA Techcraft Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
                 <div class="logo-fallback" id="logoFallback">ET</div>
               </div>
               <div class="capability-readout" id="capabilityReadout">
@@ -248,6 +249,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="brand">
+          <img src="esakalogo.png" alt="ESAKA Techcraft Logo" class="brand-logo" onerror="this.style.display='none';">
           <span class="brand-mark">ESAKA</span>
           <span class="brand-sub">TECHCRAFT</span>
         </a>
@@ -272,6 +274,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
