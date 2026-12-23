@@ -1,119 +1,142 @@
 (() => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
+  // 1. Dynamic Footer Year
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // 1. Function switcher below the bouncing logo (index.html)
-  const functionsList = [
+  // 2. Mobile Navigation Toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // 3. Hero Capability Switcher (index.html)
+  const capabilities = [
     'IoT',
     'Websites',
     'Networking',
     'Computing',
     'Technical Support'
   ];
-  const pill = document.getElementById('functionPill');
+  const readout = document.getElementById('capabilityReadout');
   const label = document.getElementById('functionLabel');
-  let fnIndex = 0;
+  const indexEl = document.getElementById('capabilityIndex');
+  let capIndex = 0;
 
-  if (pill && label) {
+  if (readout && label) {
     setInterval(() => {
-      pill.classList.add('switching');
+      readout.classList.add('switching');
       setTimeout(() => {
-        fnIndex = (fnIndex + 1) % functionsList.length;
-        label.textContent = functionsList[fnIndex];
-        pill.classList.remove('switching');
-      }, 280);
-    }, 2200);
+        capIndex = (capIndex + 1) % capabilities.length;
+        label.textContent = capabilities[capIndex];
+        if (indexEl) {
+          indexEl.textContent = `0${capIndex + 1} / 0${capabilities.length}`;
+        }
+        readout.classList.remove('switching');
+      }, 240);
+    }, 2400);
   }
 
-  // 2. Events data for event.html (replace image URLs with your own images anytime)
+  // 4. Events Data Catalog (event.html)
   const eventItems = [
     {
       id: 'iot',
-      tag: 'Hands-on Tech',
-      title: 'IoT',
-      shortDesc: 'Smart sensors, ESP32/Arduino fundamentals, and real-world connected device builds.',
-      image: 'https://placehold.co/600x360/1b1b1e/9cc2ff?text=IoT+Workshop',
-      lead: 'How smart gadgets sense, connect, and automate everyday life.',
-      description: 'An interactive session introducing students and teams to the Internet of Things using live hardware demonstrations and practical prototypes.',
+      category: 'IoT',
+      tag: 'Embedded Systems',
+      title: 'IoT & Smart Systems',
+      shortDesc: 'Hands-on sessions covering sensors, ESP32/Arduino platforms, and connected hardware architecture.',
+      image: 'https://placehold.co/640x360/111318/3b82f6?text=IoT+%26+Smart+Systems',
+      lead: 'Understanding how modern devices sense, communicate, and automate real-world environments.',
+      description: 'An applied technical session designed to demystify Internet of Things engineering through live hardware demonstrations and structured prototype walkthroughs.',
       conduct: [
-        'Introduction to sensors (temperature, gas, motion, distance)',
-        'Live microcontroller demos with Arduino and ESP32',
-        'How Wi-Fi, Bluetooth, and cloud dashboards connect devices',
-        'Building simple smart home and safety alert prototypes',
-        'Idea-to-prototype roadmap for student projects'
+        'Sensor fundamentals: temperature, gas, motion, and distance detection',
+        'Live microcontroller programming using Arduino and ESP32 platforms',
+        'Wireless communication overview: Wi-Fi, Bluetooth, and cloud telemetry',
+        'End-to-end demonstration of safety alert and smart automation nodes',
+        'Architecture guidance for student and institutional innovation projects'
       ]
     },
     {
       id: 'websites',
-      tag: 'Digital Presence',
-      title: 'Websites',
-      shortDesc: 'Modern responsive web design, custom portals, and live deployment workflows.',
-      image: 'https://placehold.co/600x360/1b1b1e/9cc2ff?text=Websites+%26+Apps',
-      lead: 'Designing and launching fast, mobile-ready websites and web apps.',
-      description: 'We cover end-to-end website creation tailored for schools, colleges, businesses, and student portfolios.',
+      category: 'Websites',
+      tag: 'Web Engineering',
+      title: 'Websites & Digital Tools',
+      shortDesc: 'Responsive web architecture, portal development, and production deployment workflows.',
+      image: 'https://placehold.co/640x360/111318/3b82f6?text=Websites+%26+Portals',
+      lead: 'Designing and deploying fast, maintainable websites for institutions and businesses.',
+      description: 'A practical overview covering how modern websites and lightweight digital tools are structured, built, hosted, and kept reliable.',
       conduct: [
-        'Planning layouts and mobile-first responsive UI',
-        'Building clean pages with HTML, CSS, and JavaScript',
-        'Creating enquiry and registration forms linked to Google Sheets',
-        'Hosting and deploying websites on GitHub Pages and custom domains',
-        'Ongoing maintenance, updates, and performance checks'
+        'Mobile-first layout planning and professional UI hierarchy',
+        'Core frontend engineering with semantic HTML, CSS, and JavaScript',
+        'Form automation integrating registrations directly with Google Sheets',
+        'Deployment workflows using GitHub Pages and custom domain DNS',
+        'Routine maintenance, performance checks, and content governance'
       ]
     },
     {
       id: 'networking',
+      category: 'Networking',
       tag: 'Infrastructure',
-      title: 'Networking',
-      shortDesc: 'LAN setup, Wi-Fi coverage planning, router configuration, and connectivity troubleshooting.',
-      image: 'https://placehold.co/600x360/1b1b1e/9cc2ff?text=Networking',
-      lead: 'Keeping offices, classrooms, and devices reliably connected.',
-      description: 'Practical guidance and setup sessions on local area networks, routers, switching, and secure wireless access.',
+      title: 'Networking & Connectivity',
+      shortDesc: 'Structured LAN design, wireless coverage planning, routing, and fault diagnostics.',
+      image: 'https://placehold.co/640x360/111318/3b82f6?text=Networking+%26+LAN',
+      lead: 'Reliable network infrastructure engineered for classrooms, offices, and campuses.',
+      description: 'Structured sessions explaining how local networks are planned, secured, and maintained to minimize downtime and bottlenecks.',
       conduct: [
-        'Router, switch, and access point setup and placement',
-        'Structured LAN cabling and office/lab network planning',
-        'IP addressing, DNS basics, and Wi-Fi security best practices',
-        'Diagnosing slow speeds, dropouts, and connectivity faults',
-        'CCTV network integration and remote viewing setup'
+        'Router, switch, and wireless access point placement and configuration',
+        'Structured LAN cabling best practices for computer labs and offices',
+        'IP addressing, DNS fundamentals, and wireless security hardening',
+        'Systematic troubleshooting for slow throughput and connection drops',
+        'CCTV network integration and secure remote monitoring setup'
       ]
     },
     {
       id: 'computing',
-      tag: 'Hardware',
-      title: 'Computing',
-      shortDesc: 'Desktop and laptop setup, upgrades, refurbishment, and system selection guidance.',
-      image: 'https://placehold.co/600x360/1b1b1e/9cc2ff?text=Computing',
-      lead: 'Right-sized systems built for institutional and everyday performance.',
-      description: 'We help schools, offices, and individuals choose, maintain, and extend the life of their computers.',
+      category: 'Computing',
+      tag: 'Systems',
+      title: 'Computing & Hardware',
+      shortDesc: 'System selection, upgrades, refurbishment, and institutional lab maintenance practices.',
+      image: 'https://placehold.co/640x360/111318/3b82f6?text=Computing+%26+Systems',
+      lead: 'Right-sized desktop and laptop infrastructure built for long-term reliability.',
+      description: 'Guidance and technical walkthroughs focused on procurement, hardware lifecycle management, and performance optimization.',
       conduct: [
-        'System selection for computer labs, offices, and student needs',
-        'RAM/SSD upgrades, thermal servicing, and refurbishment',
-        'Operating system installation, drivers, and essential software setup',
-        'Data backup planning and routine system health checks',
-        'Hands-on PC hardware awareness sessions'
+        'Hardware sizing for academic computer labs and office workstations',
+        'Memory/SSD upgrades, thermal servicing, and system refurbishment',
+        'Operating system deployment, driver setup, and standard software imaging',
+        'Data backup strategies and routine preventive health inspections',
+        'Practical hardware awareness sessions for students and staff'
       ]
     },
     {
       id: 'support',
-      tag: 'Assistance',
-      title: 'Technical Support',
-      shortDesc: 'Preventive maintenance, CCTV upkeep, troubleshooting, and dependable on-call help.',
-      image: 'https://placehold.co/600x360/1b1b1e/9cc2ff?text=Technical+Support',
-      lead: 'Practical, ongoing IT support that keeps your work moving.',
-      description: 'Dedicated troubleshooting and maintenance support for websites, office systems, CCTV cameras, and local networks.',
+      category: 'Technical Support',
+      tag: 'Operations',
+      title: 'Technical Support & Maintenance',
+      shortDesc: 'Preventive IT upkeep, CCTV servicing, issue resolution, and operational continuity.',
+      image: 'https://placehold.co/640x360/111318/3b82f6?text=Technical+Support',
+      lead: 'Structured, responsive support that keeps organizational technology operational.',
+      description: 'Covering day-to-day troubleshooting, preventive maintenance schedules, and security system upkeep across offices and campuses.',
       conduct: [
-        'Software, printer, and peripheral troubleshooting',
-        'CCTV installation verification and maintenance support',
-        'Regular website content updates and uptime checks',
-        'Basic cybersecurity hygiene and account safety guidance',
-        'Scheduled preventive maintenance visits for organisations'
+        'System, printer, and peripheral fault isolation and resolution',
+        'CCTV installation verification, recording checks, and upkeep',
+        'Ongoing website updates and uptime verification workflows',
+        'Essential cybersecurity hygiene and account protection practices',
+        'Scheduled preventive maintenance programs for local organizations'
       ]
     }
   ];
 
-  // Render side-by-side event cards on event.html
-  const eventsRow = document.getElementById('eventsRow');
+  const eventsGrid = document.getElementById('eventsGrid');
+  const filterBar = document.getElementById('filterBar');
   const modal = document.getElementById('detailModal');
   const modalImage = document.getElementById('modalImage');
   const modalTag = document.getElementById('modalTag');
@@ -124,7 +147,7 @@
   const modalClose = document.getElementById('modalClose');
   const modalDone = document.getElementById('modalDone');
 
-  function openEventDetail(item) {
+  function openModal(item) {
     if (!modal) return;
     modalImage.src = item.image;
     modalImage.alt = item.title;
@@ -138,15 +161,21 @@
     document.body.style.overflow = 'hidden';
   }
 
-  function closeEventDetail() {
+  function closeModal() {
     if (!modal) return;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
-  if (eventsRow) {
-    eventItems.forEach(item => {
+  function renderEvents(filter = 'all') {
+    if (!eventsGrid) return;
+    eventsGrid.innerHTML = '';
+    const filtered = filter === 'all'
+      ? eventItems
+      : eventItems.filter(item => item.category === filter);
+
+    filtered.forEach(item => {
       const card = document.createElement('article');
       card.className = 'event-card';
       card.setAttribute('tabindex', '0');
@@ -154,48 +183,46 @@
       card.setAttribute('aria-label', `View details for ${item.title}`);
       card.innerHTML = `
         <img class="event-thumb" src="${item.image}" alt="${item.title}">
-        <div class="event-info">
-          <span class="event-tag">${item.tag}</span>
+        <div class="event-body">
+          <span class="tag">${item.tag}</span>
           <h3>${item.title}</h3>
           <p>${item.shortDesc}</p>
-          <span class="event-cta">View details &rarr;</span>
+          <span class="event-link">View curriculum &rarr;</span>
         </div>
       `;
-      card.addEventListener('click', () => openEventDetail(item));
+      card.addEventListener('click', () => openModal(item));
       card.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openEventDetail(item);
+          openModal(item);
         }
       });
-      eventsRow.appendChild(card);
+      eventsGrid.appendChild(card);
+    });
+  }
+
+  if (eventsGrid) {
+    renderEvents('all');
+  }
+
+  if (filterBar) {
+    filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderEvents(btn.dataset.filter);
+      });
     });
   }
 
   if (modal) {
-    modalClose.addEventListener('click', closeEventDetail);
-    modalDone.addEventListener('click', closeEventDetail);
+    modalClose.addEventListener('click', closeModal);
+    modalDone.addEventListener('click', closeModal);
     modal.addEventListener('click', e => {
-      if (e.target === modal) closeEventDetail();
+      if (e.target === modal) closeModal();
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) closeEventDetail();
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
     });
   }
-
-  // 3. 3D tilt on desktop cards
-  if (reduce || !fine) return;
-  document.querySelectorAll('[data-tilt]').forEach(card => {
-    const max = 9;
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform =
-        `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-4px)`;
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.transform = '';
-    });
-  });
 })();
