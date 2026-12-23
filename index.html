@@ -1,152 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ESAKA Techcraft – Technology &amp; Digital Solutions Studio</title>
-<meta name="description" content="Websites, digital solutions, computing, IoT, CCTV and networking for schools, colleges, small businesses and offices.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESAKA Techcraft | Enterprise Technology &amp; Digital Solutions</title>
+  <meta name="description" content="Websites, digital solutions, computing, IoT, CCTV, and networking infrastructure for institutions and growing businesses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="blob b1"></div>
-<div class="blob b2"></div>
 
-<header class="site-header">
-  <!-- Moving announcement ticker -->
-  <a href="register.html" class="ticker-bar" aria-label="Register for Beyond the Screen – A Young Innovators Workshop">
-    <div class="ticker-track">
-      <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&bull;&nbsp; Click here to Register Now &nbsp;&bull;&nbsp;</span>
-      <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&bull;&nbsp; Click here to Register Now &nbsp;&bull;&nbsp;</span>
-      <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&bull;&nbsp; Click here to Register Now &nbsp;&bull;&nbsp;</span>
-      <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&bull;&nbsp; Click here to Register Now &nbsp;&bull;&nbsp;</span>
-    </div>
-  </a>
+  <header class="site-header">
+    <!-- Announcement Marquee -->
+    <a href="register.html" class="announcement-bar" aria-label="Register for Beyond the Screen – A Young Innovators Workshop">
+      <div class="marquee-track">
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+        <span>Beyond the Screen – A Young Innovators Workshop &nbsp;&middot;&nbsp; Registrations Open &nbsp;&middot;&nbsp; Register Now &rarr;</span>
+      </div>
+    </a>
 
-  <div class="nav">
-    <a class="brand" href="index.html#home">ESAKA <small>Techcraft</small></a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="event.html">Events</a>
-      <a href="#services">Services</a>
-      <a href="#seminar">Seminar</a>
-      <a href="#contact" class="btn sm">Contact Us ↗</a>
-    </nav>
-  </div>
-</header>
+    <!-- Primary Navigation -->
+    <div class="nav-shell">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="ESAKA Techcraft Home">
+          <span class="brand-mark">ESAKA</span>
+          <span class="brand-sub">TECHCRAFT</span>
+        </a>
 
-<main>
-  <section id="home" class="hero">
-    <div class="hero-text">
-      <h1>ESAKA<br><em>Techcraft</em></h1>
-      <p class="slogan">Ideas engineered. Solutions crafted.</p>
-      <p>Technology solutions for smarter and more efficient businesses.</p>
-      <a href="#contact" class="btn">Contact Us ↗</a>
-    </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-    <!-- Logo bounce + function switcher (replaces 3D cube) -->
-    <div class="stage" id="stage" aria-label="ESAKA Techcraft core functions">
-      <div class="logo-showcase" id="logoShowcase">
-        <div class="logo-orb" id="logoOrb">
-          <img src="logo.png" alt="ESAKA Techcraft Logo" id="brandLogo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='grid';">
-          <div class="logo-fallback" id="logoFallback">ET</div>
-        </div>
-        <div class="function-pill" id="functionPill">
-          <span id="functionLabel">IoT</span>
-        </div>
-        <div class="floor"></div>
+        <nav class="nav-links" id="navLinks">
+          <a href="#about">About</a>
+          <a href="event.html">Events</a>
+          <a href="#services">Solutions</a>
+          <a href="#seminar">Workshops</a>
+          <a href="#contact" class="btn btn-primary btn-sm">Contact Us</a>
+        </nav>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section id="about" class="split">
-    <div class="card" data-tilt>
-      <h2>Who we help</h2>
-      <p class="lead">Technology that moves work forward.</p>
-      <p>We work with schools, colleges, small businesses, offices and local organisations that need a dependable technology partner.</p>
-    </div>
-    <div class="card" data-tilt>
-      <h2>How we work</h2>
-      <ol class="steps">
-        <li>Understand the requirement</li>
-        <li>Plan the right solution</li>
-        <li>Build, supply or install</li>
-        <li>Support and improve</li>
-      </ol>
-    </div>
-  </section>
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Technology &amp; Digital Solutions Studio</div>
+          <h1>Ideas engineered.<br><span>Solutions crafted.</span></h1>
+          <p class="hero-desc">
+            We partner with schools, colleges, offices, and growing businesses to deliver reliable web platforms, IoT engineering, computing infrastructure, and managed technical support.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Schedule a Consultation</a>
+            <a href="event.html" class="btn btn-secondary">Explore Events &amp; Programs</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>5 Core</strong>
+              <span>Practice Areas</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <strong>End-to-End</strong>
+              <span>Design to Support</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <strong>Institutional</strong>
+              <span>&amp; SMB Ready</span>
+            </div>
+          </div>
+        </div>
 
-  <section id="services">
-    <h2 class="sec">Digital experiences</h2>
-    <p class="sub">A stronger online presence for your organisation.</p>
-    <div class="grid">
-      <article class="card" data-tilt>
-        <h3>Website design &amp; development</h3>
-        <p>Modern, responsive websites for schools, colleges and businesses, designed to look professional and work smoothly on mobile.</p>
-      </article>
-      <article class="card" data-tilt>
-        <h3>Web applications &amp; digital tools</h3>
-        <p>Practical solutions such as admission enquiry forms, enquiry capture workflows and simple custom web applications.</p>
-      </article>
-      <article class="card" data-tilt>
-        <h3>Website maintenance</h3>
-        <p>Content updates, page changes and ongoing upkeep to keep your website current, useful and presentable.</p>
-      </article>
-    </div>
+        <!-- Logo Showcase (replaces cube) -->
+        <div class="hero-visual" aria-label="ESAKA Techcraft core capabilities">
+          <div class="showcase-frame">
+            <div class="showcase-grid-bg"></div>
+            <div class="logo-stage">
+              <div class="logo-card" id="logoCard">
+                <img src="logo.png" alt="ESAKA Techcraft Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+                <div class="logo-fallback" id="logoFallback">ET</div>
+              </div>
+              <div class="capability-readout" id="capabilityReadout">
+                <span class="status-dot"></span>
+                <span id="functionLabel">IoT</span>
+              </div>
+            </div>
+            <div class="showcase-footer">
+              <span>Core Capability</span>
+              <span id="capabilityIndex">01 / 05</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <h2 class="sec">Technology support</h2>
-    <p class="sub">The systems and infrastructure behind your work.</p>
-    <div class="grid">
-      <article class="card" data-tilt>
-        <h3>Computer services</h3>
-        <p>Computer sales, repair and refurbishment, with guidance on systems for institutional and everyday requirements.</p>
-      </article>
-      <article class="card" data-tilt>
-        <h3>CCTV &amp; security systems</h3>
-        <p>CCTV supply, installation and maintenance support to improve visibility and security across your premises.</p>
-      </article>
-      <article class="card" data-tilt>
-        <h3>Networking &amp; IT support</h3>
-        <p>Networking setup and practical IT support to help devices, systems and teams stay connected.</p>
-      </article>
-    </div>
-  </section>
+    <!-- About / Operating Model -->
+    <section id="about" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Who We Help</span>
+          <h2>Dependable engineering for real-world operations</h2>
+          <p>From institutional campuses to local enterprises, we replace fragmented IT setups with structured, maintainable systems.</p>
+        </div>
 
-  <section id="seminar">
-    <div class="card seminar" data-tilt>
-      <h2>Beyond the screen</h2>
-      <p class="lead">How smart gadgets actually work</p>
-      <p>Discover the technology behind everyday life! An engaging technology awareness session that explores how smartphones, automatic doors, smart devices and other everyday gadgets work.</p>
-      <h3>What you’ll explore</h3>
-      <ul>
-        <li>The technology inside everyday gadgets</li>
-        <li>Sensors and how electronic devices sense their surroundings</li>
-        <li>Introduction to Arduino and ESP32</li>
-        <li>How Wi-Fi, Bluetooth and IoT connect smart devices</li>
-        <li>How simple ideas can become real-world innovations</li>
-      </ul>
-      <div style="margin-top:1.5rem">
-        <a href="register.html" class="btn">Register for Workshop ↗</a>
+        <div class="process-grid">
+          <div class="process-card">
+            <span class="step-num">01</span>
+            <h3>Understand</h3>
+            <p>We assess your operational needs, user workflows, and infrastructure constraints before recommending technology.</p>
+          </div>
+          <div class="process-card">
+            <span class="step-num">02</span>
+            <h3>Architect</h3>
+            <p>We plan a right-sized solution covering hardware, software, security, and scalability within your budget.</p>
+          </div>
+          <div class="process-card">
+            <span class="step-num">03</span>
+            <h3>Deploy</h3>
+            <p>Our team builds, supplies, installs, and thoroughly tests every component for production readiness.</p>
+          </div>
+          <div class="process-card">
+            <span class="step-num">04</span>
+            <h3>Support</h3>
+            <p>Ongoing maintenance, upgrades, and responsive troubleshooting keep your teams running without interruption.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section border-top surface-alt">
+      <div class="container">
+        <div class="section-header split-header">
+          <div>
+            <span class="eyebrow">Solutions</span>
+            <h2>Capabilities built for scale</h2>
+          </div>
+          <p>Comprehensive digital experiences and physical technology infrastructure under one accountable partner.</p>
+        </div>
+
+        <div class="group-label">Digital Experiences</div>
+        <div class="cards-grid">
+          <article class="service-card">
+            <div class="card-index">01</div>
+            <h3>Website Design &amp; Development</h3>
+            <p>Modern, responsive websites for schools, colleges, and businesses engineered for speed, accessibility, and mobile reliability.</p>
+          </article>
+          <article class="service-card">
+            <div class="card-index">02</div>
+            <h3>Web Applications &amp; Digital Tools</h3>
+            <p>Practical workflows including admission enquiry portals, registration capture systems, and lightweight custom web tools.</p>
+          </article>
+          <article class="service-card">
+            <div class="card-index">03</div>
+            <h3>Website Maintenance</h3>
+            <p>Scheduled content updates, structural improvements, and routine upkeep to keep your digital presence accurate and secure.</p>
+          </article>
+        </div>
+
+        <div class="group-label">Technology Infrastructure &amp; Support</div>
+        <div class="cards-grid">
+          <article class="service-card">
+            <div class="card-index">04</div>
+            <h3>Computer Services</h3>
+            <p>System sales, component upgrades, repair, and refurbishment with clear procurement guidance for labs and offices.</p>
+          </article>
+          <article class="service-card">
+            <div class="card-index">05</div>
+            <h3>CCTV &amp; Security Systems</h3>
+            <p>End-to-end CCTV supply, structured installation, and maintenance support for complete campus and office visibility.</p>
+          </article>
+          <article class="service-card">
+            <div class="card-index">06</div>
+            <h3>Networking &amp; IT Support</h3>
+            <p>LAN setup, router and access-point configuration, and dependable troubleshooting to keep teams connected.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Workshop Banner -->
+    <section id="seminar" class="section border-top">
+      <div class="container">
+        <div class="feature-banner">
+          <div class="feature-copy">
+            <span class="eyebrow">Flagship Initiative</span>
+            <h2>Beyond the Screen – A Young Innovators Workshop</h2>
+            <p>An engaging technical awareness program exploring how smartphones, automatic doors, sensors, and connected devices work beneath the surface.</p>
+            <ul class="feature-list">
+              <li>Inside everyday consumer electronics and smart systems</li>
+              <li>How sensors measure the physical environment</li>
+              <li>Hands-on introduction to Arduino and ESP32 platforms</li>
+              <li>How Wi-Fi, Bluetooth, and IoT connect modern hardware</li>
+              <li>Turning practical ideas into working prototypes</li>
+            </ul>
+            <div class="hero-actions" style="margin-top: 1.75rem;">
+              <a href="register.html" class="btn btn-primary">Register for Workshop</a>
+              <a href="event.html" class="btn btn-secondary">View All Programs</a>
+            </div>
+          </div>
+          <div class="feature-panel">
+            <div class="panel-row">
+              <span>Format</span>
+              <strong>Interactive Live Session</strong>
+            </div>
+            <div class="panel-row">
+              <span>Audience</span>
+              <strong>Schools, Colleges &amp; Beginners</strong>
+            </div>
+            <div class="panel-row">
+              <span>Core Focus</span>
+              <strong>IoT, Electronics &amp; Innovation</strong>
+            </div>
+            <div class="panel-row">
+              <span>Status</span>
+              <strong class="text-accent">Open for Registration</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="section border-top surface-alt">
+      <div class="container cta-box">
+        <span class="eyebrow">Get in Touch</span>
+        <h2>Ready to build or upgrade your systems?</h2>
+        <p>Tell us about your requirement and our team will respond with a practical plan.</p>
+        <div class="hero-actions justify-center">
+          <a href="tel:+917619618609" class="btn btn-primary">Call +91 7619618609</a>
+          <a href="mailto:esakatechcraft@gmail.com" class="btn btn-secondary">esakatechcraft@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">ESAKA</span>
+          <span class="brand-sub">TECHCRAFT</span>
+        </a>
+        <p>A technology and digital solutions studio engineering dependable systems for institutions and businesses.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#about">About</a>
+        <a href="event.html">Events</a>
+        <a href="#services">Solutions</a>
+        <a href="#seminar">Workshops</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+917619618609">+91 7619618609</a>
+        <a href="mailto:esakatechcraft@gmail.com">esakatechcraft@gmail.com</a>
+        <a href="register.html">Workshop Registration</a>
       </div>
     </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <h2 class="sec">Contact Us</h2>
-    <p class="sub">Tell us what you need and we’ll plan the right solution.</p>
-    <div class="links">
-      <a class="btn" href="tel:+917619618609">Call 7619618609</a>
-      <a class="btn ghost" href="mailto:esakatechcraft@gmail.com">esakatechcraft@gmail.com</a>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> ESAKA Techcraft. All rights reserved.</p>
     </div>
-  </section>
-</main>
+  </footer>
 
-<footer>
-  <p>© <span id="year">2026</span> ESAKA Techcraft · A technology &amp; digital solutions studio</p>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
