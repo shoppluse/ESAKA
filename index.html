@@ -52,6 +52,52 @@
       opacity: 0;
       transform: scale(0.85);
     }
+    /* Icon-only Contact Buttons */
+    .contact-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .icon-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #ffffff;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .icon-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-btn:hover {
+      transform: translateY(-3px);
+      background: var(--accent-warm-soft);
+      border-color: var(--accent-warm);
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.25);
+    }
+    .icon-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #050608;
+    }
+    .icon-btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(6, 182, 212, 0.35);
+    }
   </style>
 </head>
 <body>
@@ -280,15 +326,31 @@
       </div>
     </section>
 
-    <!-- Contact CTA -->
+    <!-- Contact CTA (Icon-only buttons) -->
     <section id="contact" class="section border-top surface-alt">
       <div class="container cta-box">
         <span class="eyebrow">Get in Touch</span>
         <h2>Ready to build or upgrade your systems?</h2>
         <p>Tell us about your requirement and our team will respond with a practical plan.</p>
-        <div class="hero-actions justify-center">
-          <a href="tel:+917619618609" class="btn btn-primary">Call +91 7619618609</a>
-          <a href="mailto:esakatechcraft@gmail.com" class="btn btn-secondary">esakatechcraft@gmail.com</a>
+        <div class="contact-icons">
+          <a href="tel:+917619618609" class="icon-btn icon-btn-primary" aria-label="Call ESAKA Techcraft (+91 7619618609)" title="Call +91 7619618609">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </a>
+          <a href="mailto:esakatechcraft@gmail.com" class="icon-btn" aria-label="Email ESAKA Techcraft (esakatechcraft@gmail.com)" title="esakatechcraft@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/esakatechcraft?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Follow ESAKA Techcraft on Instagram" title="Instagram @esakatechcraft">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
         </div>
       </div>
     </section>
@@ -315,6 +377,7 @@
         <h4>Contact</h4>
         <a href="tel:+917619618609">+91 7619618609</a>
         <a href="mailto:esakatechcraft@gmail.com">esakatechcraft@gmail.com</a>
+        <a href="https://www.instagram.com/esakatechcraft?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="registration.html">Workshop Registration</a>
       </div>
     </div>
