@@ -10,6 +10,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 34px !important;
+      height: 34px !important;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .nav-links .btn {
+      white-space: nowrap;
+    }
     .reg-section {
       padding: 64px 0 88px;
     }
@@ -117,6 +134,7 @@
     <div class="nav-shell">
       <div class="container nav-inner">
         <a href="index.html" class="brand" aria-label="ESAKA Techcraft Home">
+          <img src="esakalogo.png" alt="ESAKA Techcraft" class="brand-logo" width="34" height="34" onerror="this.style.display='none';">
           <span class="brand-mark">ESAKA</span>
           <span class="brand-sub">TECHCRAFT</span>
         </a>
@@ -178,6 +196,14 @@
                 <input type="email" id="email" name="email" required placeholder="you@example.com">
               </div>
               <div class="form-group full">
+                <label for="role">Role (Student / Faculty) *</label>
+                <select id="role" name="role" required>
+                  <option value="" disabled selected>Select your role</option>
+                  <option value="Student">Student</option>
+                  <option value="Faculty">Faculty</option>
+                </select>
+              </div>
+              <div class="form-group full">
                 <label for="institution">School / College / Organisation *</label>
                 <input type="text" id="institution" name="institution" required placeholder="Enter institution or company name">
               </div>
@@ -214,7 +240,7 @@
 
   <script src="script.js" defer></script>
   <script>
-    // Paste your deployed Google Apps Script Web App URL below
+    // Your deployed Google Apps Script Web App URL
     const SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxlm7fsEz-g0Trx8AXOdz4ZiDVoIO0AlkTkKGOBW-oz7HlsQanpXhAYkEfVAuoxchtY-A/exec';
 
     const form = document.getElementById('registrationForm');
@@ -238,6 +264,7 @@
         fullName: form.fullName.value.trim(),
         phone: form.phone.value.trim(),
         email: form.email.value.trim(),
+        role: form.role.value,
         institution: form.institution.value.trim(),
         track: form.track.value,
         notes: form.notes.value.trim()
